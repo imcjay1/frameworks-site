@@ -1,3 +1,10 @@
 # Internal working documents. They stay in git so the record is versioned, but
 # they are not part of the site and were being served as plain text.
 docs/
+
+# The cPanel contact handler. Vercel strips the extension from anything under
+# /api, so contact.php and contact.js both resolve to /api/contact and the
+# build fails outright with conflicting_file_path. Vercel cannot execute PHP
+# anyway — api/contact.js is the handler there. This only hides the file from
+# Vercel: it stays in git, and .cpanel.yml still deploys it to public_html/api.
+api/contact.php
